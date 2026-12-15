@@ -70,6 +70,7 @@ Python Developer   DataCorp  Bengaluru   50%  Recommended
 Database Admin     InfoSys   Chennai     50%  Recommended
 Web Developer      WebWorks  Guntur      33%  Low match
 ```
+<img width="837" height="538" alt="IMG-20261215-WA0006" src="https://github.com/user-attachments/assets/bbbaf0c0-2ca0-45d4-a6ea-da18f27d9e36" />
 
 ## Using the MySQL database (optional)
 1. Run `database.sql` in MySQL.
