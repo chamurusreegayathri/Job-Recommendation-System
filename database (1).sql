@@ -61,33 +61,31 @@ INSERT INTO jobs (recruiter_id,title,company,location,salary,required_skills) VA
 -- Useful SQL queries used by the Job Recommendation System
 
 -- 1. Register a user
--- INSERT INTO users (full_name,email,password_hash,role) VALUES ('Asha','asha@mail.com','hash','JOB_SEEKER');
+ INSERT INTO users (full_name,email,password_hash,role) VALUES ('Asha','asha@mail.com','hash','JOB_SEEKER');
 
 -- 2. Login check (password is verified in Java)
--- SELECT * FROM users WHERE email = 'asha@mail.com';
+SELECT * FROM users WHERE email = 'asha@mail.com';
 
 -- 3. Update job seeker profile
--- UPDATE users SET qualification='B.Tech', experience='Fresher', skills='Java,SQL,HTML' WHERE user_id = 3;
+UPDATE users SET qualification='B.Tech', experience='Fresher', skills='Java,SQL,HTML' WHERE user_id = 3;
 
 -- 4. Recruiter posts a job
--- INSERT INTO jobs (recruiter_id,title,company,location,salary,required_skills)
--- VALUES (2,'Java Developer','TechSoft','Hyderabad','6 LPA','Java,SQL');
+INSERT INTO jobs (recruiter_id,title,company,location,salary,required_skills)
+VALUES (2,'Java Developer','TechSoft','Hyderabad','6 LPA','Java,SQL');
 
 -- 5. Search jobs by keyword / location / company
--- SELECT * FROM jobs WHERE (title LIKE '%Java%' OR required_skills LIKE '%Java%') AND location LIKE '%Hyderabad%';
+SELECT * FROM jobs WHERE (title LIKE '%Java%' OR required_skills LIKE '%Java%') AND location LIKE '%Hyderabad%';
 
 -- 6. Apply for a job
--- INSERT INTO applications (job_id,user_id) VALUES (1,3);
+ INSERT INTO applications (job_id,user_id) VALUES (1,3);
 
 -- 7. View application status (JOIN)
--- SELECT j.title, j.company, a.status, a.applied_at
--- FROM applications a JOIN jobs j ON a.job_id = j.job_id
--- WHERE a.user_id = 3;
+SELECT j.title, j.company, a.status, a.applied_at
+FROM applications a JOIN jobs j ON a.job_id = j.job_id WHERE a.user_id = 3;
 
 -- 8. Recruiter views applicants for a job (JOIN)
--- SELECT u.full_name, u.email, u.skills, a.status
--- FROM applications a JOIN users u ON a.user_id = u.user_id
--- WHERE a.job_id = 1;
+ SELECT u.full_name, u.email, u.skills, a.status FROM applications a JOIN users u ON a.user_id = u.user_id
+WHERE a.job_id = 1;
 
 -- 9. Admin: count jobs and applications per company
--- SELECT company, COUNT(*) AS total_jobs FROM jobs GROUP BY company;
+SELECT company, COUNT(*) AS total_jobs FROM jobs GROUP BY company;
